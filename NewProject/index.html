@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>실시간 날씨 대시보드 | Realtime Weather</title>
+    <!-- Meta tags for SEO -->
+    <meta name="description" content="실시간 날씨 정보와 5일 일기예보를 투명하고 아름다운 글래스모피즘 디자인으로 확인하세요.">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="theme-sunny">
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">날씨 정보를 가져오는 중...</div>
+    </div>
+
+    <div class="app-container">
+        
+        <!-- Search and Config Header -->
+        <header class="search-header">
+            <div class="search-wrapper">
+                <i data-lucide="search" class="search-icon-inside"></i>
+                <input 
+                    type="text" 
+                    id="search-input" 
+                    class="search-input" 
+                    placeholder="도시 이름을 검색하세요 (예: Seoul, Tokyo)..." 
+                    autocomplete="off"
+                    aria-label="도시 검색"
+                >
+                <!-- Suggestions Box -->
+                <div id="suggestions-box" class="suggestions-box"></div>
+            </div>
+
+            <!-- Get Current Location Weather Button -->
+            <button id="location-btn" class="icon-btn" title="현재 위치 날씨 확인" aria-label="현재 위치 날씨 확인">
+                <i data-lucide="navigation"></i>
+            </button>
+
+            <!-- Celsius / Fahrenheit Toggle Switch -->
+            <div class="unit-toggle-container">
+                <span class="switch-label">°C / °F</span>
+                <label class="switch">
+                    <input type="checkbox" id="unit-toggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </header>
+
+        <!-- Error Message Panel -->
+        <div id="error-message" class="error-message">
+            <i data-lucide="alert-circle"></i>
+            <span id="error-text">날씨 데이터를 가져오는 데 실패했습니다. 다시 시도해 주세요.</span>
+        </div>
+
+        <!-- Main Weather Information -->
+        <main class="weather-main-grid">
+            
+            <!-- Left Card: Current Weather Main Info -->
+            <section class="glass-panel current-weather-main">
+                <div class="city-info">
+                    <h1 id="city-name" class="city-name">
+                        <span id="city-text">서울, 대한민국</span>
+                    </h1>
+                    <p id="date-text" class="date-text">2026년 5월 28일 목요일</p>
+                </div>
+                
+                <div class="weather-display">
+                    <div id="weather-icon-container" class="weather-icon-lg">
+                        <i data-lucide="sun" style="width: 100%; height: 100%;"></i>
+                    </div>
+                    <div>
+                        <div class="temperature-large">
+                            <span id="temp-value">22</span><span class="temp-unit">°</span>
+                        </div>
+                        <div id="weather-desc" class="weather-desc-large">맑음</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Card: Grid of Weather Details -->
+            <section class="current-weather-details">
+                
+                <!-- Feels Like Temperature -->
+                <div class="detail-item">
+                    <div class="detail-label-group">
+                        <i data-lucide="thermometer"></i>
+                        <span>체감 온도</span>
+                    </div>
+                    <div id="feels-like-value" class="detail-value">21°C</div>
+                </div>
+
+                <!-- Humidity -->
+                <div class="detail-item">
+                    <div class="detail-label-group">
+                        <i data-lucide="droplet"></i>
+                        <span>습도</span>
+                    </div>
+                    <div id="humidity-value" class="detail-value">45%</div>
+                </div>
+
+                <!-- Wind Speed -->
+                <div class="detail-item">
+                    <div class="detail-label-group">
+                        <i data-lucide="wind"></i>
+                        <span>풍속</span>
+                    </div>
+                    <div id="wind-value" class="detail-value">3.2 m/s</div>
+                </div>
+
+                <!-- Rain / Precipitation -->
+                <div class="detail-item">
+                    <div class="detail-label-group">
+                        <i data-lucide="cloud-rain"></i>
+                        <span>강수량</span>
+                    </div>
+                    <div id="rain-value" class="detail-value">0 mm</div>
+                </div>
+
+                <!-- Sunrise -->
+                <div class="detail-item">
+                    <div class="detail-label-group">
+                        <i data-lucide="sunrise"></i>
+                        <span>일출 시간</span>
+                    </div>
+                    <div id="sunrise-value" class="detail-value">05:12</div>
+                </div>
+
+                <!-- Sunset -->
+                <div class="detail-item">
+                    <div class="detail-label-group">
+                        <i data-lucide="sunset"></i>
+                        <span>일몰 시간</span>
+                    </div>
+                    <div id="sunset-value" class="detail-value">19:41</div>
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- Bottom Panel: 5-Day Weather Forecast -->
+        <footer class="glass-panel forecast-panel">
+            <h2 class="forecast-title">
+                <i data-lucide="calendar"></i>
+                <span>5일 날씨 예보</span>
+            </h2>
+            <div id="forecast-days-container" class="forecast-days-container">
+                <!-- Forecast day cards will be dynamically inserted here -->
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Application Script -->
+    <script src="app.js"></script>
+</body>
+</html>
